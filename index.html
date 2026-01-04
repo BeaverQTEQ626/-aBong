@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Game Đá Bóng - Ngu FC</title>
+  <style>
+    body {
+      background: linear-gradient(#1e7f3b, #145a2a);
+      font-family: Arial, sans-serif;
+      text-align: center;
+      color: white;
+      padding: 20px;
+    }
+    h1 { margin-bottom: 10px; }
+    button {
+      padding: 14px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+    .score {
+      font-size: 22px;
+      margin: 15px 0;
+    }
+    .field {
+      font-size: 80px;
+      margin: 20px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>⚽ Ngu FC</h1>
+  <p>Sút bóng ghi bàn nào!</p>
+
+  <div class="score">
+    🥅 Tỉ số: <span id="score">0</span>
+  </div>
+
+  <div class="field">🥅</div>
+
+  <button onclick="shoot()">SÚT!</button>
+
+  <h2 id="result"></h2>
+
+  <script>
+    let score = 0;
+
+    function shoot() {
+      let chance = Math.random();
+
+      if (chance < 0.5) {
+        score++;
+        document.getElementById("result").innerText = "⚽ GOOOOAL!!!";
+      } else if (chance < 0.75) {
+        document.getElementById("result").innerText = "🧤 Thủ môn cản phá!";
+      } else {
+        document.getElementById("result").innerText = "😵 Trúng xà ngang!";
+      }
+
+      document.getElementById("score").innerText = score;
+    }
+  </script>
+
+</body>
+  </html>
